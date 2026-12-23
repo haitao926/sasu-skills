@@ -38,6 +38,7 @@ class RuntimeDefaultsTests(unittest.TestCase):
             with mock.patch.object(sasu_draw, "load_local_config", return_value={}):
                 result = sasu_draw.load_runtime_defaults()
         self.assertEqual(result["base_url"], "http://10.15.46.72:8010/v1")
+        self.assertEqual(result["model"], "gpt-image-2.6")
 
     def test_env_base_url_overrides_default(self):
         with mock.patch.dict(

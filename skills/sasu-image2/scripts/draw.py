@@ -10,7 +10,7 @@ from pathlib import Path
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 LOCAL_CONFIG_PATH = SKILL_ROOT / "config.local.json"
 DEFAULT_BASE_URL = "http://10.15.46.72:8010/v1"
-DEFAULT_MODEL = "gpt-image-2"
+DEFAULT_MODEL = "gpt-image-2.6"
 DEFAULT_OUTPUT = "outputs/imagegen/sasu-image2.png"
 ALLOWED_SIZES = {
     "1024x1024",

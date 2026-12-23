@@ -36,7 +36,7 @@ class EditTests(unittest.TestCase):
             self.assertTrue(request.headers["content-type"].startswith("multipart/form-data;"))
             self.assertTrue(request.headers["user-agent"].startswith("OpenAI/Python"))
             self.assertIn(b'name="image"', body)
-            self.assertIn(b"gpt-image-2", body)
+            self.assertIn(b"gpt-image-2.6", body)
             return httpx.Response(200, json={"created": 1, "data": [{"b64_json": "cG5n"}]})
 
         with tempfile.TemporaryDirectory() as directory:

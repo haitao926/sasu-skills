@@ -1,6 +1,6 @@
 ---
 name: sasu-image2
-description: Generate images or edit reference photos using SASU and gpt-image-2. Use for drawing, artwork, reference-image editing, professional portraits, or explicit SASU image2 requests.
+description: Generate images or edit reference photos using SASU and gpt-image-2.6. Use for drawing, artwork, reference-image editing, professional portraits, or explicit SASU image2 requests.
 ---
 
 # SASU Image2
@@ -33,7 +33,7 @@ python skills/sasu-image2/scripts/edit.py \
 The same arguments work with `py` on Windows. Add `--dry-run` to validate local
 paths without a network request. Empty input files and existing outputs are
 rejected. The helper fixes the endpoint to `https://api.roil.top/v1/images/edits`
-and model to `gpt-image-2`, uploads one image as multipart, requests inline base64,
+and model to `gpt-image-2.6`, uploads one image as multipart, requests inline base64,
 and disables automatic retries, redirects, and environment proxies.
 
 #### Diagnosing HTTP 403
@@ -44,7 +44,8 @@ reached the application. A JSON edit request then failed with
 `convert_request_failed` and `failed to parse multipart form`.
 
 Using the SDK's multipart edit method successfully changed a synthetic blue
-square into a red square through roil with `gpt-image-2`. The helper preserves
+square into a red square through roil with `gpt-image-2`. That historical test used
+the older model. The helper now defaults to `gpt-image-2.6` and preserves
 that verified request format. No production gateway rules were changed.
 
 Check the response body and request ID before concluding that a key lacks edit
@@ -83,7 +84,7 @@ upstream. A timeout does not prove cancellation, so inspect logs before retrying
      -H "Authorization: Bearer $SASU_IMAGE2_API_KEY" \
      -H "Content-Type: application/json" \
      -d '{
-       "model": "gpt-image-2",
+       "model": "gpt-image-2.6",
        "prompt": "A refined poster of orbital geometry on warm paper",
        "size": "1024x1536",
        "quality": "high",
@@ -102,7 +103,7 @@ upstream. A timeout does not prove cancellation, so inspect logs before retrying
      "Content-Type" = "application/json"
    }
    $body = @{
-     model = "gpt-image-2"
+     model = "gpt-image-2.6"
      prompt = "A refined poster of orbital geometry on warm paper"
      size = "1024x1536"
      quality = "high"
@@ -121,7 +122,7 @@ upstream. A timeout does not prove cancellation, so inspect logs before retrying
    ```
 
 2. Defaults:
-   - Model: `gpt-image-2`
+   - Model: `gpt-image-2.6`
    - Base URL: `http://10.15.46.72:8010/v1`
    - API key: loaded from `config.local.json` or `SASU_IMAGE2_API_KEY`
    - Size: `1024x1536`
@@ -139,7 +140,7 @@ upstream. A timeout does not prove cancellation, so inspect logs before retrying
    {
      "api_key": "your-sasu-key",
      "base_url": "http://10.15.46.72:8010/v1",
-     "model": "gpt-image-2"
+     "model": "gpt-image-2.6"
    }
    ```
 
@@ -160,4 +161,4 @@ python skills/sasu-image2/scripts/draw.py \
   --force
 ```
 
-Supported sizes are whatever the upstream `gpt-image-2` endpoint accepts, commonly `1024x1024`, `1024x1536`, `1536x1024`, `2048x1152`, and `2048x2048`.
+Supported sizes are whatever the upstream `gpt-image-2.6` endpoint accepts, commonly `1024x1024`, `1024x1536`, `1536x1024`, `2048x1152`, and `2048x2048`.

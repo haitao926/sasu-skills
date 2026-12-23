@@ -44,7 +44,7 @@ def make_client(key, transport=None):
 def edit(client, image, prompt):
     with Path(image).open("rb") as reference:
         return client.images.edit(
-            model="gpt-image-2", image=reference, prompt=prompt,
+            model="gpt-image-2.6", image=reference, prompt=prompt,
             n=1, size="1024x1024", response_format="b64_json",
         )
 
@@ -61,7 +61,7 @@ def main():
     if args.out.exists():
         parser.error("Output already exists")
     if args.dry_run:
-        print(json.dumps({"base_url": "https://api.roil.top/v1", "model": "gpt-image-2", "image": str(args.image), "out": str(args.out), "network_requests": 0}))
+        print(json.dumps({"base_url": "https://api.roil.top/v1", "model": "gpt-image-2.6", "image": str(args.image), "out": str(args.out), "network_requests": 0}))
         return 0
     with make_client(load_key()) as client:
         try:
