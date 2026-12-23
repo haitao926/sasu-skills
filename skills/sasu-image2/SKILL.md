@@ -1,6 +1,6 @@
 ---
 name: sasu-image2
-description: Generate images using the user's SASU API key with gpt-image-2. Use when the user asks to draw, generate an image, create artwork, or explicitly says to use SASU image2.
+description: Generate images or edit reference photos using SASU and gpt-image-2. Use for drawing, artwork, reference-image editing, professional portraits, or explicit SASU image2 requests.
 ---
 
 # SASU Image2
@@ -8,6 +8,55 @@ description: Generate images using the user's SASU API key with gpt-image-2. Use
 Use this skill when the user wants image generation through the saved SASU image2 configuration.
 
 ## Workflow
+
+### Reference-image editing through roil
+
+Use `scripts/edit.py` when a user supplies or authorizes a reference photo.
+The existing `draw.py` handles text-to-image generation only.
+
+Install the OpenAI Python SDK if it is unavailable. The edit helper uses its
+existing dependencies `httpx` and `certifi`, with certificate verification enabled.
+
+Provide the roil-specific key through `SASU_ROIL_API_KEY`. Alternatively, set
+`SASU_IMAGE2_BASE_URL=https://api.roil.top/v1` and `SASU_IMAGE2_API_KEY`, or use
+the same `base_url` and `api_key` fields in ignored `config.local.json`.
+The helper checks that generic skill credentials are explicitly associated
+with the roil domain. Never copy an OSIR-specific key into the roil configuration.
+
+```bash
+python skills/sasu-image2/scripts/edit.py \
+  --image reference.png \
+  --prompt "Create a professional portrait while preserving the person's identity" \
+  --out outputs/imagegen/portrait.png
+```
+
+The same arguments work with `py` on Windows. Add `--dry-run` to validate local
+paths without a network request. Empty input files and existing outputs are
+rejected. The helper fixes the endpoint to `https://api.roil.top/v1/images/edits`
+and model to `gpt-image-2`, uploads one image as multipart, requests inline base64,
+and disables automatic retries, redirects, and environment proxies.
+
+#### Diagnosing HTTP 403
+
+On 2026-12-23, Python urllib's default User-Agent received Cloudflare HTTP 403
+with `error code: 1010` on both the model list and edit endpoint. SDK requests
+reached the application. A JSON edit request then failed with
+`convert_request_failed` and `failed to parse multipart form`.
+
+Using the SDK's multipart edit method successfully changed a synthetic blue
+square into a red square through roil with `gpt-image-2`. The helper preserves
+that verified request format. No production gateway rules were changed.
+
+Check the response body and request ID before concluding that a key lacks edit
+permission or needs more balance. This diagnosis reproduces one edge-filter
+failure and does not establish the cause of every 403 or confirm every Harness
+installation. No personal photo was used in the validation.
+
+Every edit may incur a charge. Never send an empty-file probe to check access.
+An empty-image diagnostic timed out locally but still executed and was billed
+upstream. A timeout does not prove cancellation, so inspect logs before retrying.
+
+### Text-to-image generation
 
 1. Preferred path: use the bundled wrapper script when Python is available.
 
